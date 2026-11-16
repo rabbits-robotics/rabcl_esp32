@@ -22,11 +22,13 @@ set(RABCL_ESP32_DIR ${CMAKE_CURRENT_SOURCE_DIR}/..)
 add_executable(rabcl_esp32_test
   ${RABCL_ESP32_DIR}/src/can_bus.cpp
   ${RABCL_ESP32_DIR}/src/debug_led.cpp
+  ${RABCL_ESP32_DIR}/src/pwm_out.cpp
   ${RABCL_ESP32_DIR}/src/serial_port.cpp
   ${RABCL_ESP32_DIR}/src/half_duplex_serial.cpp
   fakes/fake_state.cpp
   test_can_bus.cpp
   test_debug_led.cpp
+  test_pwm_out.cpp
   test_serial_port.cpp
   test_half_duplex_serial.cpp
 )

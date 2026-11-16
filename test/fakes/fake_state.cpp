@@ -30,6 +30,24 @@ std::map<int, UartRecord> & uart()
   return records;
 }
 
+std::map<int, ledc_timer_config_t> & ledc_timers()
+{
+  static std::map<int, ledc_timer_config_t> records;
+  return records;
+}
+
+int & ledc_timer_config_calls()
+{
+  static int calls = 0;
+  return calls;
+}
+
+std::map<int, LedcChannelRecord> & ledc_channels()
+{
+  static std::map<int, LedcChannelRecord> records;
+  return records;
+}
+
 esp_err_t & uart_install_result()
 {
   static esp_err_t result = ESP_OK;
@@ -76,6 +94,9 @@ void Reset()
   gpio().clear();
   uart().clear();
   uart_install_result() = ESP_OK;
+  ledc_timers().clear();
+  ledc_timer_config_calls() = 0;
+  ledc_channels().clear();
   queues().clear();
   pended_calls().clear();
   pend_result() = true;
@@ -246,6 +267,35 @@ esp_err_t gpio_config(const gpio_config_t * cfg)
 esp_err_t gpio_set_level(gpio_num_t pin, uint32_t level)
 {
   fake_state::gpio()[static_cast<int>(pin)].levels.push_back(level);
+  return ESP_OK;
+}
+
+// --- driver/ledc.h ---
+
+esp_err_t ledc_timer_config(const ledc_timer_config_t * timer_conf)
+{
+  fake_state::ledc_timers()[static_cast<int>(timer_conf->timer_num)] = *timer_conf;
+  ++fake_state::ledc_timer_config_calls();
+  return ESP_OK;
+}
+
+esp_err_t ledc_channel_config(const ledc_channel_config_t * ledc_conf)
+{
+  auto & rec = fake_state::ledc_channels()[static_cast<int>(ledc_conf->channel)];
+  rec.config = *ledc_conf;
+  ++rec.config_calls;
+  return ESP_OK;
+}
+
+esp_err_t ledc_set_duty(ledc_mode_t, ledc_channel_t channel, uint32_t duty)
+{
+  fake_state::ledc_channels()[static_cast<int>(channel)].duties.push_back(duty);
+  return ESP_OK;
+}
+
+esp_err_t ledc_update_duty(ledc_mode_t, ledc_channel_t channel)
+{
+  ++fake_state::ledc_channels()[static_cast<int>(channel)].update_calls;
   return ESP_OK;
 }
 

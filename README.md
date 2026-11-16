@@ -1,7 +1,7 @@
 # rabcl_esp32
 [![CI](https://github.com/rabbits-robotics/rabcl_esp32/actions/workflows/ci.yml/badge.svg)](https://github.com/rabbits-robotics/rabcl_esp32/actions/workflows/ci.yml)
 
-Rabbits Common Library for ESP32。ESP-IDF の周辺機器ドライバ（TWAI / GPIO / UART、今後 LEDC）を包んで、各 ESP32 ファームウェアから同じ形で使えるようにする ESP-IDF コンポーネント。
+Rabbits Common Library for ESP32。ESP-IDF の周辺機器ドライバ（TWAI / GPIO / UART / LEDC）を包んで、各 ESP32 ファームウェアから同じ形で使えるようにする ESP-IDF コンポーネント。
 
 [rabcl](https://github.com/rabbits-robotics/rabcl)（プロトコルと制御、プラットフォーム非依存）とは独立で、rabcl が作る CAN ペイロード（`uint8_t[8]`）をそのまま `CanBus::Send` に渡せる。
 
@@ -22,6 +22,7 @@ Rabbits Common Library for ESP32。ESP-IDF の周辺機器ドライバ（TWAI / 
 | `DebugLed` | esp_driver_gpio | LED 1 個。吸い込み / 吐き出しを設定で選ぶ |
 | `SerialPort` | esp_driver_uart | UART 1 ポート（8N1、フロー制御なし）。`Start()` / `Read(buf, len, timeout)` / `Write(buf, len)`。受信はドライバのリングバッファに溜まる。PC との通信（rabcl の `protocol/`）に使う |
 | `HalfDuplexSerial` | esp_driver_uart | 半二重バス（ST3215 などのバスサーボ）用。TX / RX が抵抗で 1 本の Data 線に合流する配線向けに、`Transfer(tx, tx_len, rx, rx_len, timeout_ms)` が「受信を捨てる → 送る → エコーを送信バイト数分読み捨てる → 応答を待つ」を 1 回で行う。rabcl には依存しない（`St3215Port` への適合は機体側） |
+| `PwmOut` | esp_driver_ledc | LEDC 1 チャネルのパルス幅出力（ESC / サーボ向け、既定 50 Hz・14 bit）。`Start()` で `initial_us` を出し、`SetPulseUs(us)` で幅を変える。周期を超える幅は `ESP_ERR_INVALID_ARG`。同じ周波数 / 分解能なら複数で 1 つのタイマーを共有できる |
 
 共通の決まり:
 

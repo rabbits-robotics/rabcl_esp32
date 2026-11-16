@@ -9,6 +9,7 @@
 #include <vector>
 
 #include "driver/gpio.h"
+#include "driver/ledc.h"
 #include "driver/uart.h"
 #include "esp_twai.h"
 #include "esp_twai_onchip.h"
@@ -102,6 +103,18 @@ struct UartRecord
 };
 std::map<int, UartRecord> & uart();
 esp_err_t & uart_install_result();  // uart_driver_install の戻り値（既定 ESP_OK）
+
+// LEDC（タイマー番号 / チャネル番号ごと）
+struct LedcChannelRecord
+{
+  ledc_channel_config_t config = {};
+  int config_calls = 0;
+  std::vector<uint32_t> duties;  // ledc_set_duty の履歴
+  int update_calls = 0;          // ledc_update_duty の回数
+};
+std::map<int, ledc_timer_config_t> & ledc_timers();  // 最後に ledc_timer_config で渡された設定
+int & ledc_timer_config_calls();
+std::map<int, LedcChannelRecord> & ledc_channels();
 
 // キュー
 struct FakeQueue
