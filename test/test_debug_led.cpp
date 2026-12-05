@@ -33,6 +33,14 @@ TEST_F(DebugLedTest, StartConfiguresOutputWithoutPullsAndTurnsOff)
   EXPECT_EQ((std::vector<uint32_t>{1}), Levels(GPIO_NUM_38));  // 吸い込みの消灯 = High
 }
 
+TEST_F(DebugLedTest, StartRejectsUnsetPinWithoutTouchingGpio)
+{
+  DebugLed led(DebugLedConfig{});  // ピンを指定し忘れた
+  EXPECT_EQ(ESP_ERR_INVALID_ARG, led.Start());
+  led.Set(true);
+  EXPECT_TRUE(fake_state::gpio().empty());
+}
+
 TEST_F(DebugLedTest, OnDrivesLowAndOffDrivesHighWhenActiveLow)
 {
   DebugLed led(DebugLedConfig{GPIO_NUM_38, true});

@@ -66,7 +66,8 @@ int HalfDuplexSerial::Transfer(
   if (!started_) {
     return -ESP_ERR_INVALID_STATE;
   }
-  // tick（10 ms）境界の直前に読み始めても timeout_ms 以上待つよう 1 tick 足す
+  // pdMS_TO_TICKS は切り捨てで、待ち始めが tick の途中だと最初の 1 tick は丸ごとは待てない。
+  // timeout_ms 以上は必ず待つように 1 tick 足す（待ちは最長で timeout_ms + 1 tick）
   const TickType_t timeout = pdMS_TO_TICKS(timeout_ms) + 1;
   uart_flush_input(config_.port);  // 前回の残り（遅れて来た応答など）を捨てる
   const int written = uart_write_bytes(config_.port, tx, tx_len);

@@ -1,5 +1,6 @@
 #include "rabcl_esp32/can_bus.hpp"
 
+#include <algorithm>
 #include <cstring>
 
 #include <esp_attr.h>
@@ -125,11 +126,12 @@ esp_err_t CanBus::Stop()
   if (!started_) {
     return ESP_ERR_INVALID_STATE;
   }
-  twai_node_disable(node_);
-  esp_err_t err = twai_node_delete(node_);
+  // 無効化に失敗しても削除はする。最初の失敗を返す
+  const esp_err_t disable_err = twai_node_disable(node_);
+  const esp_err_t delete_err = twai_node_delete(node_);
   node_ = nullptr;
   started_ = false;
-  return err;
+  return disable_err != ESP_OK ? disable_err : delete_err;
 }
 
 esp_err_t CanBus::Send(const CanFrame & frame, TickType_t timeout)
@@ -228,7 +230,8 @@ bool IRAM_ATTR CanBus::OnRxDone(twai_node_handle_t node, const twai_rx_done_even
     return false;
   }
   frame.id = rx.header.id;
-  frame.dlc = static_cast<uint8_t>(rx.header.dlc);
+  // クラシック CAN でも DLC の欄は 9〜15 を取りうる（データは 8 バイト）。data[] を超えて読ませない
+  frame.dlc = static_cast<uint8_t>(std::min<size_t>(rx.header.dlc, sizeof(frame.data)));
   frame.ext = rx.header.ide != 0;
   frame.rtr = rx.header.rtr != 0;
   frame.timestamp_us = rx.header.timestamp;

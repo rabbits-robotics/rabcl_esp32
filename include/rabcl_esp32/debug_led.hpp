@@ -9,7 +9,7 @@ namespace rabcl_esp32
 
 struct DebugLedConfig
 {
-  gpio_num_t pin;
+  gpio_num_t pin = GPIO_NUM_NC;  // 必ず指定する。未指定のままだと Start() が ESP_ERR_INVALID_ARG を返す
   bool active_low = true;  // 吸い込み接続（Low で点灯）なら true
 };
 

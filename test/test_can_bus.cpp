@@ -212,6 +212,21 @@ TEST_F(CanBusTest, ReceiveReturnsFrameDeliveredByRxCallback)
   EXPECT_FALSE(can.Receive(f, 0));  // 2 つ目は無い
 }
 
+TEST_F(CanBusTest, ReceiveClampsDlcOver8)
+{
+  // クラシック CAN でも DLC の欄は 9〜15 を取りうる（データは 8 バイト）。そのまま渡すと受け側が data[8] を超えて読む
+  CanBus can(TestConfig());
+  ASSERT_EQ(ESP_OK, can.Start());
+  auto rx = RxFrame(0x141, 0xEE);
+  rx.dlc = 15;
+  Node()->FireRx(rx);
+  CanFrame f;
+  ASSERT_TRUE(can.Receive(f, 0));
+  EXPECT_EQ(8u, f.dlc);
+  EXPECT_EQ(0xEE, f.data[0]);
+  EXPECT_EQ(7, f.data[7]);
+}
+
 TEST_F(CanBusTest, ReceiveBeforeStartReturnsFalse)
 {
   CanBus can(TestConfig());
@@ -333,6 +348,16 @@ TEST_F(CanBusTest, StopDisablesAndDeletesNodeAndAllowsRestart)
   EXPECT_EQ(ESP_ERR_INVALID_STATE, can.Stop());
   EXPECT_EQ(ESP_OK, can.Start());
   EXPECT_EQ(2u, fake_state::twai_nodes().size());
+}
+
+TEST_F(CanBusTest, StopReturnsDisableFailureButStillDeletesNode)
+{
+  CanBus can(TestConfig());
+  ASSERT_EQ(ESP_OK, can.Start());
+  Node()->disable_result = ESP_FAIL;
+  EXPECT_EQ(ESP_FAIL, can.Stop());
+  EXPECT_TRUE(Node()->deleted);
+  EXPECT_EQ(ESP_OK, can.Start());  // 止まった扱いになっていて、やり直せる
 }
 
 TEST_F(CanBusTest, DestructorDeletesStartedNode)

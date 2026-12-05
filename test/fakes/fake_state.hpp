@@ -28,6 +28,7 @@ struct twai_node_t
   int recover_calls = 0;
   int wait_all_done_calls = 0;
   esp_err_t transmit_result = ESP_OK;  // テストから失敗を仕込む
+  esp_err_t disable_result = ESP_OK;   // twai_node_disable の戻り値
   twai_node_status_t status = {};
   twai_node_record_t record = {};
 

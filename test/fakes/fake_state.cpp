@@ -187,7 +187,7 @@ esp_err_t twai_node_enable(twai_node_handle_t node)
 esp_err_t twai_node_disable(twai_node_handle_t node)
 {
   node->enabled = false;
-  return ESP_OK;
+  return node->disable_result;
 }
 
 esp_err_t twai_node_recover(twai_node_handle_t node)

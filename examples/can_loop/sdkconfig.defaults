@@ -1,5 +1,5 @@
-# gamma_turret_fw sdkconfig.defaults
-# ハード設計由来の制約（README「ハード設計由来の制約」、docs/2026-08-10-esp32-p4-carrier-design.md）
+# rabcl_esp32 example（can_loop）の sdkconfig.defaults
+# M5Stack Stamp-P4（ESP32-P4）で動かすための設定
 
 # フラッシュ 16MB（Stamp-P4）
 CONFIG_ESPTOOLPY_FLASHSIZE_16MB=y
@@ -17,6 +17,3 @@ CONFIG_FREERTOS_UNICORE=y
 # （G37 がデバッグ LED と同居するため、UART0 TX にログが出ると LED が薄光りする）
 CONFIG_ESP_CONSOLE_USB_SERIAL_JTAG=y
 CONFIG_ESP_CONSOLE_SECONDARY_NONE=y
-
-# TODO: GPIO26 / GPIO27（USB 2.0 OTG の DP/DM）を Jetson UART に使うため、USB OTG 機能を無効化する
-# TODO: PSRAM（32MB、HEX モード 200MHz）は必要になったら有効化する

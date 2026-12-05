@@ -7,6 +7,9 @@ DebugLed::DebugLed(const DebugLedConfig & config) : config_(config) {}
 
 esp_err_t DebugLed::Start()
 {
+  if (config_.pin == GPIO_NUM_NC) {
+    return ESP_ERR_INVALID_ARG;
+  }
   gpio_config_t cfg = {};
   cfg.pin_bit_mask = 1ULL << config_.pin;
   cfg.mode = GPIO_MODE_OUTPUT;
@@ -24,6 +27,9 @@ esp_err_t DebugLed::Start()
 void DebugLed::Set(bool on)
 {
   on_ = on;
+  if (config_.pin == GPIO_NUM_NC) {
+    return;
+  }
   const bool level_high = config_.active_low ? !on : on;
   gpio_set_level(config_.pin, level_high ? 1 : 0);
 }
