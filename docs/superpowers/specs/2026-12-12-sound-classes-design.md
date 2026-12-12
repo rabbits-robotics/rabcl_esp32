@@ -260,7 +260,7 @@ gamma_turret_p4x_fw に残すもの: `sound_table.hpp`（出来事と音の対�
 | `examples/sound_play` のビルド | 通る。`firmware.bin` 416,160 バイト。警告なし |
 | `examples/can_loop` のビルド | 通る。`firmware.bin` 213,920 バイト（音のクラスを足す前と同じ）。警告なし |
 | 取得された `esp_codec_dev` | 1.6.2 |
-| Linux（CI）でのテスト | まだ（push していない） |
+| Linux（CI）でのテスト | 179 件が全部通る。例の 2 つのビルドも通る |
 
 ### レビューで直したこと（2026-12-13）
 
