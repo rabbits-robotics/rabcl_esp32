@@ -1,0 +1,21 @@
+# rabcl_esp32 example（sound_play）の sdkconfig.defaults
+# M5Stack Stamp-P4（ESP32-P4）で動かすための設定
+
+# フラッシュ 16MB（Stamp-P4）
+CONFIG_ESPTOOLPY_FLASHSIZE_16MB=y
+CONFIG_ESPTOOLPY_HEADER_FLASHSIZE_UPDATE=y
+
+# チップリビジョン: 手元の Stamp-P4 は ESP32-P4 v1.3（ECO2、esptool flash-id で確認、2026-10-20）
+# IDF の既定（rev 3.01 以上）のままだと起動直後に Illegal instruction で落ちる
+CONFIG_ESP32P4_SELECTS_REV_LESS_V3=y
+CONFIG_ESP32P4_REV_MIN_100=y
+
+# 当面シングルコア（デュアルコアハング回避、esp-idf #18899）
+CONFIG_FREERTOS_UNICORE=y
+
+# コンソールは USB-Serial-JTAG（Stamp の USB-C）
+CONFIG_ESP_CONSOLE_USB_SERIAL_JTAG=y
+CONFIG_ESP_CONSOLE_SECONDARY_NONE=y
+
+# microSD の長いファイル名を読む。入れないと、8.3 形式より長い名前の WAV を開けない
+CONFIG_FATFS_LFN_HEAP=y

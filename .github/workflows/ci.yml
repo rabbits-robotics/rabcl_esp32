@@ -39,3 +39,6 @@ jobs:
 
       - name: Build examples/can_loop
         run: pio run -d examples/can_loop
+
+      - name: Build examples/sound_play
+        run: pio run -d examples/sound_play
