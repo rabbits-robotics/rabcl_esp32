@@ -25,12 +25,23 @@ add_executable(rabcl_esp32_test
   ${RABCL_ESP32_DIR}/src/pwm_out.cpp
   ${RABCL_ESP32_DIR}/src/serial_port.cpp
   ${RABCL_ESP32_DIR}/src/half_duplex_serial.cpp
+  ${RABCL_ESP32_DIR}/src/wav_file.cpp
+  ${RABCL_ESP32_DIR}/src/beep.cpp
+  ${RABCL_ESP32_DIR}/src/audio_out.cpp
+  ${RABCL_ESP32_DIR}/src/sd_card.cpp
+  ${RABCL_ESP32_DIR}/src/sound_player.cpp
   fakes/fake_state.cpp
+  fakes/fake_sound.cpp
   test_can_bus.cpp
   test_debug_led.cpp
   test_pwm_out.cpp
   test_serial_port.cpp
   test_half_duplex_serial.cpp
+  test_wav_file.cpp
+  test_beep.cpp
+  test_audio_out.cpp
+  test_sd_card.cpp
+  test_sound_player.cpp
 )
 # fakes を先頭に置き、本物の ESP-IDF ヘッダの代わりに差し替える
 target_include_directories(rabcl_esp32_test PRIVATE

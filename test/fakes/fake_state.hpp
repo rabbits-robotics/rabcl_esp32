@@ -13,6 +13,7 @@
 #include "driver/uart.h"
 #include "esp_twai.h"
 #include "esp_twai_onchip.h"
+#include "fake_sound.hpp"
 #include "freertos/FreeRTOS.h"
 #include "freertos/queue.h"
 #include "freertos/timers.h"

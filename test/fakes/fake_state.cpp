@@ -100,6 +100,7 @@ void Reset()
   queues().clear();
   pended_calls().clear();
   pend_result() = true;
+  ResetSound();
 }
 
 }  // namespace fake_state
